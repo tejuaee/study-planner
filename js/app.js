@@ -1,0 +1,36 @@
+// App shell: header with term switcher, tabs, and re-rendering on every change.
+import { h } from './ui.js';
+import { t } from './i18n.js';
+import { getState, subscribe, activeTerm, setActiveTerm } from './store.js';
+import * as tasks from './views/tasks.js';
+
+const VIEWS = { tasks };
+let current = location.hash.slice(1) in VIEWS ? location.hash.slice(1) : Object.keys(VIEWS)[0];
+
+function header() {
+  const s = getState();
+  const top = document.querySelector('.top');
+  top.replaceChildren(
+    h('h1', { class: 'brand' }, 'Study Planner'),
+    h('label', { class: 'term-switch' }, h('span', { class: 'muted' }, t('term')),
+      h('select', { onchange: (e) => setActiveTerm(e.target.value) },
+        s.terms.map((x) => h('option', { value: x.id, selected: x.id === activeTerm().id }, x.name)))));
+  document.documentElement.lang = s.lang;
+}
+
+function tabs() {
+  return h('nav', { class: 'tabs', role: 'tablist' }, Object.keys(VIEWS).map((k) =>
+    h('button', { class: 'tab', role: 'tab', 'aria-selected': String(k === current), onclick: () => { current = k; location.hash = k; render(); } }, t(k))));
+}
+
+function render() {
+  header();
+  const app = document.getElementById('app');
+  const y = window.scrollY;
+  app.replaceChildren(tabs(), VIEWS[current].render());
+  window.scrollTo(0, y);
+}
+
+subscribe(render);
+document.addEventListener('rerender', render);
+render();
