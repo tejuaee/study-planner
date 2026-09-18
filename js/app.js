@@ -2,9 +2,10 @@
 import { h } from './ui.js';
 import { t } from './i18n.js';
 import { getState, subscribe, activeTerm, setActiveTerm } from './store.js';
+import * as week from './views/week.js';
 import * as tasks from './views/tasks.js';
 
-const VIEWS = { tasks };
+const VIEWS = { week, tasks };
 let current = location.hash.slice(1) in VIEWS ? location.hash.slice(1) : Object.keys(VIEWS)[0];
 
 function header() {
