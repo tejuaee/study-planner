@@ -5,8 +5,9 @@ import { getState, subscribe, activeTerm, setActiveTerm } from './store.js';
 import * as week from './views/week.js';
 import * as tasks from './views/tasks.js';
 import * as progress from './views/progress.js';
+import * as settings from './views/settings.js';
 
-const VIEWS = { week, tasks, progress };
+const VIEWS = { week, tasks, progress, settings };
 let current = location.hash.slice(1) in VIEWS ? location.hash.slice(1) : Object.keys(VIEWS)[0];
 
 function header() {
