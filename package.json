@@ -1,0 +1,12 @@
+{
+  "name": "study-planner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A no-account study planner that runs in the browser",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "python3 -m http.server 8080"
+  },
+  "license": "MIT"
+}

@@ -1,4 +1,4 @@
-// Run with: node --test tests/
+// Run with: npm test
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 
