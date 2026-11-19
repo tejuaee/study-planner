@@ -21,12 +21,25 @@ function blank() {
   return { version: 1, lang: 'en', activeTermId: term.id, terms: [term], subjects: [], tasks: [] };
 }
 
+// A hand-edited or older backup can arrive missing whole arrays; fill them in
+// rather than letting the first .filter() call blow up on undefined.
+function normalize(s) {
+  return {
+    version: 1,
+    lang: s.lang === 'mn' ? 'mn' : 'en',
+    activeTermId: s.activeTermId,
+    terms: s.terms,
+    subjects: Array.isArray(s.subjects) ? s.subjects : [],
+    tasks: Array.isArray(s.tasks) ? s.tasks : [],
+  };
+}
+
 let state = load();
 
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) { const s = JSON.parse(raw); if (s && s.version === 1 && Array.isArray(s.terms)) return s; }
+    if (raw) { const s = JSON.parse(raw); if (s && s.version === 1 && Array.isArray(s.terms) && s.terms.length) return normalize(s); }
   } catch { /* storage blocked or corrupt -> start fresh */ }
   return blank();
 }
@@ -40,7 +53,7 @@ export const subscribe = (fn) => { listeners.add(fn); return () => listeners.del
 export const getState = () => state;
 export function replaceState(next) {
   if (!next || next.version !== 1 || !Array.isArray(next.terms) || !next.terms.length) throw new Error('Not a study planner backup');
-  state = next; if (!state.terms.some((t) => t.id === state.activeTermId)) state.activeTermId = state.terms[0].id; save();
+  state = normalize(next); if (!state.terms.some((t) => t.id === state.activeTermId)) state.activeTermId = state.terms[0].id; save();
 }
 
 // ---------- terms ----------
