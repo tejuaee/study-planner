@@ -1,2 +1,19 @@
+# macOS
 .DS_Store
+._*
+
+# dependencies
 node_modules/
+
+# editors
+.vscode/
+.idea/
+*.swp
+
+# logs and local scratch
+*.log
+npm-debug.log*
+*.local.json
+
+# exported backups (study-planner-2026-11-19.json)
+study-planner-*.json
