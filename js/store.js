@@ -47,7 +47,7 @@ export function replaceState(next) {
 export const activeTerm = () => state.terms.find((t) => t.id === state.activeTermId) || state.terms[0];
 export function setActiveTerm(id) { state.activeTermId = id; save(); }
 export function addTerm({ name, start, end }) { const t = { id: uid(), name, start, end }; state.terms.push(t); state.activeTermId = t.id; save(); return t; }
-export function updateTerm(id, patch) { Object.assign(state.terms.find((t) => t.id === id), patch); save(); }
+export function updateTerm(id, patch) { const t = state.terms.find((x) => x.id === id); if (!t) return false; Object.assign(t, patch); save(); return true; }
 export function deleteTerm(id) {
   if (state.terms.length === 1) return false;
   const subIds = new Set(state.subjects.filter((s) => s.termId === id).map((s) => s.id));
@@ -66,14 +66,14 @@ export function addSubject(name, color) {
   const s = { id: uid(), termId: activeTerm().id, name, color: color || COLORS[used % COLORS.length] };
   state.subjects.push(s); save(); return s;
 }
-export function updateSubject(id, patch) { Object.assign(subjectById(id), patch); save(); }
+export function updateSubject(id, patch) { const s = subjectById(id); if (!s) return false; Object.assign(s, patch); save(); return true; }
 export function deleteSubject(id) { state.tasks = state.tasks.filter((t) => t.subjectId !== id); state.subjects = state.subjects.filter((s) => s.id !== id); save(); }
 
 // ---------- tasks ----------
 export const tasksOf = (termId = activeTerm().id) => { const ids = new Set(subjectsOf(termId).map((s) => s.id)); return state.tasks.filter((t) => ids.has(t.subjectId)); };
 export function addTask({ title, subjectId, type = 'homework', due }) { const t = { id: uid(), title, subjectId, type, due, done: false }; state.tasks.push(t); save(); return t; }
-export function updateTask(id, patch) { Object.assign(state.tasks.find((t) => t.id === id), patch); save(); }
-export function toggleTask(id) { const t = state.tasks.find((x) => x.id === id); t.done = !t.done; save(); }
+export function updateTask(id, patch) { const t = state.tasks.find((x) => x.id === id); if (!t) return false; Object.assign(t, patch); save(); return true; }
+export function toggleTask(id) { const t = state.tasks.find((x) => x.id === id); if (!t) return false; t.done = !t.done; save(); return true; }
 export function deleteTask(id) { state.tasks = state.tasks.filter((t) => t.id !== id); save(); }
 
 // ---------- settings ----------
