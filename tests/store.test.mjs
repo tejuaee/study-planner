@@ -45,3 +45,27 @@ test('changes persist to storage and bad backups are rejected', () => {
   assert.match(mem.get('study-planner:v1'), /Physics/);
   assert.throws(() => S.replaceState({ nope: true }));
 });
+
+test('updates against an unknown id are refused, not thrown', () => {
+  assert.equal(S.updateTask('nope', { done: true }), false);
+  assert.equal(S.toggleTask('nope'), false);
+  assert.equal(S.updateSubject('nope', { name: 'x' }), false);
+  assert.equal(S.updateTerm('nope', { name: 'x' }), false);
+  const m = S.addSubject('Math');
+  assert.equal(S.updateSubject(m.id, { name: 'Maths' }), true);
+  assert.equal(S.subjectById(m.id).name, 'Maths');
+});
+
+test('a backup missing subjects or tasks still loads', () => {
+  S.replaceState({ version: 1, activeTermId: 'a', terms: [{ id: 'a', name: 'A', start: '2026-09-01', end: '2026-12-20' }] });
+  assert.deepEqual(S.getState().subjects, []);
+  assert.deepEqual(S.getState().tasks, []);
+  assert.equal(S.getState().lang, 'en', 'unknown lang falls back to English');
+  assert.equal(S.tasksOf().length, 0);
+});
+
+test('an unknown activeTermId falls back to the first term', () => {
+  S.replaceState({ version: 1, lang: 'mn', activeTermId: 'gone', terms: [{ id: 'b', name: 'B', start: '2026-09-01', end: '2026-12-20' }], subjects: [], tasks: [] });
+  assert.equal(S.activeTerm().id, 'b');
+  assert.equal(S.getState().lang, 'mn');
+});
