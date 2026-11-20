@@ -3,7 +3,7 @@ import { getState } from './store.js';
 
 const S = {
   en: {
-    week: 'This week', tasks: 'Tasks', progress: 'Progress', settings: 'Settings',
+    week: 'This week', tasks: 'Tasks', progress: 'Progress', settings: 'Settings', views: 'Views',
     term: 'Term', newTerm: 'New term', termName: 'Term name', start: 'Start', end: 'End', save: 'Save', add: 'Add', delete: 'Delete', cancel: 'Cancel',
     subjects: 'Subjects', subjectName: 'Subject name', addSubject: 'Add subject', noSubjects: 'Add your first subject to start planning.',
     task: 'Task', taskTitle: 'What do you need to do?', due: 'Due', type: 'Type', subject: 'Subject', addTask: 'Add task', noTasks: 'Nothing here yet.',
@@ -18,7 +18,7 @@ const S = {
     days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
   },
   mn: {
-    week: 'Энэ долоо хоног', tasks: 'Даалгавар', progress: 'Явц', settings: 'Тохиргоо',
+    week: 'Энэ долоо хоног', tasks: 'Даалгавар', progress: 'Явц', settings: 'Тохиргоо', views: 'Хэсгүүд',
     term: 'Улирал', newTerm: 'Шинэ улирал', termName: 'Улирлын нэр', start: 'Эхлэх', end: 'Дуусах', save: 'Хадгалах', add: 'Нэмэх', delete: 'Устгах', cancel: 'Болих',
     subjects: 'Хичээлүүд', subjectName: 'Хичээлийн нэр', addSubject: 'Хичээл нэмэх', noSubjects: 'Төлөвлөж эхлэхийн тулд эхний хичээлээ нэмээрэй.',
     task: 'Даалгавар', taskTitle: 'Юу хийх вэ?', due: 'Хугацаа', type: 'Төрөл', subject: 'Хичээл', addTask: 'Даалгавар нэмэх', noTasks: 'Одоогоор хоосон байна.',

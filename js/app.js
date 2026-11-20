@@ -21,16 +21,32 @@ function header() {
   document.documentElement.lang = s.lang;
 }
 
+const show = (k) => { current = k; location.hash = k; render(); };
+
+// A tablist is expected to be one tab stop with left/right moving between
+// tabs, so only the selected tab is focusable and the arrows do the rest.
 function tabs() {
-  return h('nav', { class: 'tabs', role: 'tablist' }, Object.keys(VIEWS).map((k) =>
-    h('button', { class: 'tab', role: 'tab', 'aria-selected': String(k === current), onclick: () => { current = k; location.hash = k; render(); } }, t(k))));
+  const keys = Object.keys(VIEWS);
+  return h('nav', { class: 'tabs', role: 'tablist', 'aria-label': t('views') }, keys.map((k, i) =>
+    h('button', {
+      class: 'tab', role: 'tab', id: 'tab-' + k, 'aria-controls': 'panel',
+      'aria-selected': String(k === current), tabindex: k === current ? 0 : -1,
+      onclick: () => show(k),
+      onkeydown: (e) => {
+        const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        show(keys[(i + step + keys.length) % keys.length]);
+        document.getElementById('tab-' + current)?.focus();
+      },
+    }, t(k))));
 }
 
 function render() {
   header();
   const app = document.getElementById('app');
   const y = window.scrollY;
-  app.replaceChildren(tabs(), VIEWS[current].render());
+  app.replaceChildren(tabs(), h('div', { id: 'panel', role: 'tabpanel', 'aria-labelledby': 'tab-' + current, tabindex: -1 }, VIEWS[current].render()));
   window.scrollTo(0, y);
 }
 
