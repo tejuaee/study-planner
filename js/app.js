@@ -34,6 +34,13 @@ function render() {
   window.scrollTo(0, y);
 }
 
+// The hash is read once at startup, so back and forward have to be handled
+// too, or the URL and the selected tab drift apart.
+window.addEventListener('hashchange', () => {
+  const next = location.hash.slice(1);
+  if (next in VIEWS && next !== current) { current = next; render(); }
+});
+
 subscribe(render);
 document.addEventListener('rerender', render);
 render();
