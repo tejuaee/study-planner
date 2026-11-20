@@ -30,11 +30,15 @@ function exportData() {
 function importData(file) {
   const r = new FileReader();
   r.onload = () => { try { replaceState(JSON.parse(r.result)); toast(t('importOk')); } catch { toast(t('importBad')); } };
+  r.onerror = () => toast(t('importBad'));
   r.readAsText(file);
 }
 
 export function render() {
-  const picker = h('input', { type: 'file', accept: 'application/json,.json', class: 'sr', onchange: (e) => e.target.files[0] && importData(e.target.files[0]) });
+  // The value has to be cleared: picking the same file twice in a row fires no
+  // change event, so a second import looked like nothing had happened.
+  const picker = h('input', { type: 'file', accept: 'application/json,.json', class: 'sr',
+    onchange: (e) => { const file = e.target.files[0]; e.target.value = ''; if (file) importData(file); } });
   return h('div', { class: 'stack' },
     termPanel(),
     h('section', { class: 'panel' }, h('h2', {}, t('language')),
