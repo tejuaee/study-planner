@@ -21,6 +21,9 @@ function subjectsPanel() {
 
 export function render() {
   const subs = subjectsOf();
+  // Deleting the filtered subject (or switching term) leaves a stale id here,
+  // which filtered every task away while the dropdown read "All".
+  if (filter.subject !== 'all' && !subs.some((s) => s.id === filter.subject)) filter.subject = 'all';
   let list = tasksOf().slice().sort((a, b) => a.done - b.done || a.due.localeCompare(b.due));
   if (filter.subject !== 'all') list = list.filter((x) => x.subjectId === filter.subject);
   if (filter.status !== 'all') list = list.filter((x) => (filter.status === 'done') === x.done);
