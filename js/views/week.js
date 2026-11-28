@@ -18,7 +18,9 @@ export function render() {
       h('div', { class: 'day-label' }, h('b', {}, t('days')[i]), h('span', {}, iso === now ? t('today') : Number(iso.slice(8)))),
       items.map((x) => taskItem(x, { showDate: false })));
   });
-  const overdue = all.filter((x) => !x.done && x.due < weekStart && weekStart <= now);
+  // Everything overdue that isn't already in one of this week's columns. Looking
+  // at a past week used to hide tasks that fell overdue after it.
+  const overdue = all.filter((x) => !x.done && x.due < now && (x.due < weekStart || x.due > end) && weekStart <= now);
   return h('div', { class: 'stack' },
     h('section', { class: 'panel' }, taskForm({ due: now >= weekStart && now <= end ? now : weekStart })),
     overdue.length > 0 && h('section', { class: 'panel' }, h('h2', {}, `${t('overdue')} (${overdue.length})`), h('div', { class: 'list' }, overdue.map((x) => taskItem(x)))),

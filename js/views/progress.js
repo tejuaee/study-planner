@@ -8,8 +8,9 @@ const bar = (pct, color) => h('div', { class: 'bar', role: 'progressbar', 'aria-
 
 export function render() {
   const term = activeTerm(), now = today(), all = tasksOf();
-  const total = Math.max(1, daysBetween(term.start, term.end));
-  const elapsed = Math.max(0, Math.min(total, daysBetween(term.start, now)));
+  // Both ends count as term days, so the first day reads "Day 1", not "Day 0".
+  const total = Math.max(1, daysBetween(term.start, term.end) + 1);
+  const elapsed = Math.max(0, Math.min(total, daysBetween(term.start, now) + 1));
   const left = Math.max(0, daysBetween(now, term.end));
   const doneAll = all.filter((x) => x.done).length;
   const exams = all.filter((x) => x.type === 'exam' && !x.done && x.due >= now).sort((a, b) => a.due.localeCompare(b.due)).slice(0, 6);
